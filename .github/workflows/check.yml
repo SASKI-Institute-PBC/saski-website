@@ -7,7 +7,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
-      - name: Build staging site
+      - name: Build production-configured site
+        env:
+          SITE_URL: https://www.saski.io
+          SITE_INDEXABLE: "true"
         run: python3 scripts/build.py
       - name: Check pages and links
         run: python3 scripts/check.py

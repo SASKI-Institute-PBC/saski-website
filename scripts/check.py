@@ -28,7 +28,10 @@ for file in live_pages:
         target = attrs.get('href') if tag == 'a' else attrs.get('src') if tag in {'script', 'img', 'iframe'} else None
         if not target: continue
         parsed = urlparse(target)
-        if parsed.scheme or parsed.netloc or not parsed.path or parsed.path.startswith('/assets/'): continue
+        if parsed.scheme or parsed.netloc or not parsed.path: continue
+        if parsed.path.startswith('/assets/'):
+            assert (ROOT / parsed.path.lstrip('/')).is_file(), (file, target)
+            continue
         dest = route_file(parsed.path)
         assert dest.is_file(), (file, target)
         if parsed.fragment: assert f'id="{parsed.fragment}"' in dest.read_text(), (file, target)
