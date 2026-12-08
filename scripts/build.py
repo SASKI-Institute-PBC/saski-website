@@ -669,6 +669,7 @@ add('saski','SASKI — Control Pipeline for Company AI','One control pipeline fo
 home_new=(
     hero('Independent AI governance','Show what your AI agents did,<br> and who approved it.','SASKI checks every message and every agent action against a signed rulebook, then produces signed receipts of what happened and who approved it.')
     +'<div class="wrap actions page-actions">'+link('contact-us','Request a Shadow Replay','button')+link('how-it-works','How it works ↗','text-link')+'</div>'
+    +f'<div class="wrap nvidia-membership"><img src="{PREFIX}/assets/nvidia-inception-member.png" alt="NVIDIA Inception Program member badge" width="200" height="87"><p>SASKI Institute is a member of NVIDIA Inception.</p></div>'
     +section('One product, three checks.','Input. Action. Output.',checks+'<p class="flow-note">Every decision is attested at the governance boundary.</p>','soft')
     +section('Start with your own logs.','SASKI Replay.','<div class="split"><p class="lead">Run supplied chat logs and tool call logs through the same rulebook on your own machine.</p><div><p>Use a Shadow Replay to reconstruct an incident, test a rulebook, and identify where a record is too thin to support an all clear.</p></div></div>')
     +section('Solutions','One pipeline for consequential work.','<div class="cards two-up"><article class="card"><span class="eyebrow">01 / Financial services</span><h3>Keep authority explicit.</h3><p>Check refunds, payments, and exports against the rulebook before an action runs.</p></article><article class="card"><span class="eyebrow">02 / Education</span><h3>Protect sensitive conversations.</h3><p>Apply the chat gate to personal data and crisis signals before a model receives them.</p></article></div>','soft')
@@ -709,7 +710,7 @@ pages['attestation']=('Attestation | SASKI','Signed records of the rulebook deci
 
 about_body=(
     hero('About SASKI Institute','Accountability belongs<br> in the architecture.','SASKI checks every message and every agent action against a signed rulebook and produces signed receipts of what happened and who approved it.')
-    +section('Our purpose','Make consequential AI decisions governable and inspectable.','<div class="split"><p class="lead">SASKI Institute is a public benefit corporation focused on accountable AI.</p><div><p>We separate the ability to generate an answer from the authority to take an action. Explicit rulebooks, independent checks, and verifiable attestation are the foundations of that approach.</p></div></div>')
+    +section('Our purpose','Make consequential AI decisions governable and inspectable.','<div class="split"><p class="lead">SASKI Institute is a public benefit corporation focused on accountable AI.</p><div><p>SASKI Institute, an NVIDIA Inception program member, builds the control pipeline for regulated AI: every prompt, reply and agent action checked against one rulebook and signed with a verifiable receipt.</p><p>We separate the ability to generate an answer from the authority to take an action. Explicit rulebooks, independent checks, and verifiable attestation are the foundations of that approach.</p></div></div>')
     +section('One control pipeline','Chat gate. Action gate. Attestation. SASKI Replay.','<div class="split"><p class="lead">One product checks conversations and actions where consequences begin.</p><div><p>The chat gate checks model input and output. The action gate checks proposed tool calls. Attestation records the rulebook decision. SASKI Replay examines supplied logs with the same rulebook.</p></div></div>','soft')
     +section('Our team','The people behind SASKI.',team_html)
 )
@@ -793,7 +794,11 @@ for old in OUT.iterdir():
 shutil.copytree(ROOT/'assets',OUT/'assets')
 for path,(title,desc,body,kind) in pages.items():
     dest=OUT/path/'index.html'; dest.parent.mkdir(parents=True,exist_ok=True)
-    dest.write_text(render_truckee(PREFIX,BASE,PUBLIC,GA_ID) if path=='truckee-locals' else render(path,title,desc,body,kind))
+    page=render_truckee(PREFIX,BASE,PUBLIC,GA_ID) if path=='truckee-locals' else render(path,title,desc,body,kind)
+    if 'NVIDIA' in page:
+        trademarks='© 2026 NVIDIA, the NVIDIA logo, NVIDIA Inception, and NVIDIA OpenShell are trademarks and/or registered trademarks of NVIDIA Corporation in the U.S. and other countries.' if 'NVIDIA OpenShell' in page else '© 2026 NVIDIA, the NVIDIA logo, and NVIDIA Inception are trademarks and/or registered trademarks of NVIDIA Corporation in the U.S. and other countries.'
+        page=page.replace('</footer>',f'<p class="wrap nvidia-legal">{trademarks}</p></footer>')
+    dest.write_text(page)
 for source_path,(target_path,label) in redirects.items():
     target=url(target_path)
     destination=OUT/source_path/'index.html'
