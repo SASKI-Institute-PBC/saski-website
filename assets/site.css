@@ -48,6 +48,12 @@
 .nav-menu>div a{display:block;padding:.55rem 1rem;white-space:nowrap}
 .nav-menu>div a:hover,.nav-menu>div a:focus-visible{background:var(--soft)}
 @media(max-width:1050px){.header-inner nav{align-items:flex-start}.nav-menu>div{position:static;box-shadow:none;margin-top:.4rem}}
+
+/* Institute wordmark and product identity. */
+.header-title{font-family:Georgia,"Times New Roman",serif;font-size:clamp(1.25rem,2vw,1.75rem);font-weight:700;letter-spacing:.055em;text-transform:none;line-height:1.15}
+.header-title::after{content:"";display:block;width:3rem;height:3px;margin:.55rem auto 0;background:var(--teal)}
+#overview .page-hero .eyebrow{font-size:clamp(1.35rem,2.2vw,1.8rem);font-weight:800;letter-spacing:.12em;margin-bottom:1.4rem}
+@media(max-width:760px){.header-title{font-size:1rem;letter-spacing:.025em;white-space:normal}.header-title::after{width:2rem;margin-top:.35rem}#overview .page-hero .eyebrow{font-size:1.35rem}}
 .consent-banner{position:fixed;z-index:30;left:24px;right:24px;bottom:24px;max-width:780px;margin:auto;padding:24px;background:var(--white);border:1px solid var(--line);box-shadow:0 12px 40px rgba(16,43,50,.2);display:flex;align-items:center;justify-content:space-between;gap:32px}
 .consent-banner[hidden]{display:none}
 .consent-banner h2{font-size:22px;margin-bottom:6px}
