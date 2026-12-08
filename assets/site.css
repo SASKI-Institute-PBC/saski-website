@@ -135,6 +135,8 @@ h1,.page-hero h1,.product-hero h1{letter-spacing:0}
 .path-step span{display:block;color:var(--teal);font: .875rem monospace;letter-spacing:1px;margin-bottom:44px}
 .path-step h3{font-size:21px;margin-bottom:13px}
 .path-step p{margin:0;color:var(--muted);font-size: 1rem;line-height:1.6}
+.path-step:nth-child(3)::after{display:none}
+.path-step .button{margin-top:24px}
 .path-govern{background:var(--ink);color:white}
 .path-govern span{color:var(--mint)}
 .path-govern p{color:#c7d7d5}
