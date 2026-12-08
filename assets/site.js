@@ -1,5 +1,60 @@
 'use strict';
 document.documentElement.classList.add('js');
+const worldNews = document.querySelector('#world-ai-news');
+if (worldNews) {
+  const newsController = new AbortController();
+  const newsTimeout = setTimeout(() => newsController.abort(), 10000);
+  fetch('https://worldainews.org/data/incidents.json', { signal: newsController.signal })
+    .then(response => {
+      if (!response.ok) throw new Error('News feed unavailable');
+      return response.json();
+    })
+    .then(data => {
+      if (!Array.isArray(data.incidents)) throw new Error('Invalid news feed');
+      const stories = data.incidents.filter(story => story && story.headline && story.summary && story.date_reported)
+        .sort((a, b) => b.date_reported.localeCompare(a.date_reported)).slice(0, 7);
+      if (!stories.length) throw new Error('No stories');
+      const cards = stories.map(story => {
+        const card = document.createElement('article');
+        card.className = 'news-story';
+        const meta = document.createElement('div');
+        meta.className = 'news-meta';
+        const date = document.createElement('time');
+        date.dateTime = story.date_reported;
+        date.textContent = story.date_reported;
+        meta.append(date);
+        if (story.status === 'alleged') {
+          const status = document.createElement('strong');
+          status.textContent = 'Alleged';
+          meta.append(status);
+        }
+        const heading = document.createElement('h3');
+        heading.textContent = story.headline;
+        const summary = document.createElement('p');
+        summary.textContent = story.summary;
+        const sources = document.createElement('div');
+        sources.className = 'news-sources';
+        (Array.isArray(story.original_reporting) ? story.original_reporting : []).forEach(source => {
+          try {
+            const url = new URL(source.url);
+            if (!['http:', 'https:'].includes(url.protocol)) return;
+            const link = document.createElement('a');
+            link.href = url.href;
+            link.target = '_blank';
+            link.rel = 'noopener noreferrer';
+            link.textContent = source.publisher || source.title || 'Original reporting';
+            sources.append(link);
+          } catch (_) { /* Ignore malformed source URLs. */ }
+        });
+        card.append(meta, heading, summary, sources);
+        return card;
+      });
+      worldNews.replaceChildren(...cards);
+    })
+    .catch(() => {
+      worldNews.textContent = 'Stories are temporarily unavailable here. Please visit World AI News using the link below.';
+    }).finally(() => clearTimeout(newsTimeout));
+}
 const toggle = document.querySelector('.menu-toggle');
 const nav = document.querySelector('#navigation');
 if (toggle && nav) {

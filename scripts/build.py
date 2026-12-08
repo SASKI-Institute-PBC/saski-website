@@ -472,9 +472,8 @@ for story in news_stories:
     sources=''.join(f'<a href="{html.escape(source_url,quote=True)}" target="_blank" rel="noopener">{html.escape(source_name)} ↗</a>' for source_name,source_url in story['sources'])
     news_cards.append(f'<article class="news-story"><div class="news-meta"><time datetime="{story["date"]}">{story["date_label"]}</time><span>{html.escape(story["topic"])}</span><strong>{html.escape(story["status"])}</strong></div><h3>{html.escape(story["headline"])}</h3><p>{html.escape(story["summary"])}</p><aside><span>Governance question</span><p>{html.escape(story["question"])}</p></aside><div class="news-sources"><span>Sources</span>{sources}</div></article>')
 
-news_body = hero('AI news / Curated coverage','AI developments<br> worth governing.','Selected reporting on consequential AI behavior, public accountability, and the controls emerging around autonomous systems.')
-news_body += section('Recent headlines','Seven cases at the boundary between AI intent and real-world consequence.','<div class="news-feed">'+''.join(news_cards)+'</div>')
-news_body += section('About this page','Source-based summaries, clearly attributed.','<div class="news-intro"><p class="lead">SASKI Institute curates reporting that illustrates why AI interactions and agent actions need explicit authority boundaries, enforceable rules, and inspectable evidence.</p><div><p>“Verified reporting” means we checked the linked reporting or official statement. SASKI did not independently investigate these events.</p><p class="small-copy">Last updated <time datetime="2026-10-25">October 25, 2026</time>.</p></div></div>','soft')
+news_body = '<div class="ai-news-hero">'+hero('AI news / Curated coverage','AI developments<br> worth governing.','Recent stories from World AI News, curated by SASKI Institute.')+'</div>'
+news_body += section('Recent headlines','Latest stories from World AI News.','<div class="news-feed" id="world-ai-news" aria-live="polite"><p>Loading the latest stories...</p></div><p><a class="text-link" href="https://worldainews.org/">Explore all stories at World AI News ↗</a></p><p class="small-copy">Curated by SASKI Institute. Story data from <a href="https://worldainews.org/">World AI News</a>, shared under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p>')
 add('ai-news','AI News — Consequential AI Behavior & Governance','Curated, source-based reporting on consequential AI behavior, autonomous agents, public accountability, and the need for enforceable AI governance.',news_body,'CollectionPage')
 
 illustrations = [
@@ -795,6 +794,8 @@ shutil.copytree(ROOT/'assets',OUT/'assets')
 for path,(title,desc,body,kind) in pages.items():
     dest=OUT/path/'index.html'; dest.parent.mkdir(parents=True,exist_ok=True)
     page=render_truckee(PREFIX,BASE,PUBLIC,GA_ID) if path=='truckee-locals' else render(path,title,desc,body,kind)
+    if path=='ai-news':
+        page=page.replace(f'{PREFIX}/assets/site.js"', f'{PREFIX}/assets/site.js?v=news-feed-1"')
     if 'NVIDIA' in page:
         trademarks='© 2026 NVIDIA, the NVIDIA logo, NVIDIA Inception, and NVIDIA OpenShell are trademarks and/or registered trademarks of NVIDIA Corporation in the U.S. and other countries.' if 'NVIDIA OpenShell' in page else '© 2026 NVIDIA, the NVIDIA logo, and NVIDIA Inception are trademarks and/or registered trademarks of NVIDIA Corporation in the U.S. and other countries.'
         page=page.replace('</footer>',f'<p class="wrap nvidia-legal">{trademarks}</p></footer>')
