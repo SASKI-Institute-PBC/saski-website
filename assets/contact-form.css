@@ -8,6 +8,6 @@
 .direct-contact-form .button { width: 100%; border: 0; cursor: pointer; }
 .direct-contact-form .button:disabled { cursor: wait; opacity: .72; }
 .contact-honeypot { position: absolute !important; left: -10000px !important; width: 1px !important; height: 1px !important; overflow: hidden !important; }
-.contact-form-note, .contact-form-status { margin: 12px 0 0; color: #526760; font-size: .86rem; }
+.contact-form-note, .contact-form-status { margin: 12px 0 0; color: #526760; font-size: 1rem; }
 .contact-form-status { color: #075f51; font-weight: 700; }
 @media (max-width: 760px) { .direct-contact-grid { grid-template-columns: 1fr; gap: 28px; } .direct-contact-form { padding: 22px; } }
